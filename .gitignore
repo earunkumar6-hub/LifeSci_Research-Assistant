@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+lifesci.db
+data/papers/*
+data/embeddings/*
+data/fulltext/*
+data/metadata/*
+!data/**/.gitkeep
+exports/*
+!exports/.gitkeep
+frontend/node_modules/
+frontend/dist/

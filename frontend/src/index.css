@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Chart tokens (dataviz reference palette; validated light + dark) */
+:root {
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --meter-track: #cde2fb;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+}
+
+body {
+  background: var(--page);
+  color: var(--text-primary);
+}
+
+.card {
+  @apply rounded-xl border border-black/10 bg-white p-4 shadow-sm;
+}
+.btn {
+  @apply inline-flex items-center gap-2 rounded-lg bg-blue-700 px-3 py-2 text-sm font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-secondary {
+  @apply inline-flex items-center gap-2 rounded-lg border border-black/15 bg-white px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 disabled:opacity-50;
+}
+.input {
+  @apply w-full rounded-lg border border-black/15 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20;
+}
+.label {
+  @apply mb-1 block text-xs font-medium text-gray-600;
+}
+.badge {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+}
+.prose-review h1 { @apply mb-3 text-2xl font-bold; }
+.prose-review h2 { @apply mt-6 mb-2 border-b border-black/10 pb-1 text-xl font-semibold; }
+.prose-review h3 { @apply mt-4 mb-1 text-base font-semibold; }
+.prose-review h4 { @apply mt-3 mb-1 text-sm font-semibold italic; }
+.prose-review p { @apply mb-2 text-sm leading-relaxed; }
+.prose-review ul { @apply mb-2 list-disc pl-5 text-sm; }
+.prose-review li { @apply mb-1; }

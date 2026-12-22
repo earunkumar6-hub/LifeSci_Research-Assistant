@@ -1,0 +1,966 @@
+ "project": {
+    "name": "LifeSci Research Assistant",
+    "short_name": "LifeSciRA",
+    "version": "1.0-MVP",
+    "type": "AI-powered Life Science Research Assistant",
+    "purpose": "Non-commercial research assistant for literature discovery, uploaded-paper analysis, similarity search, evidence synthesis, potential research-gap identification, research-question generation, and citation-backed literature-review generation.",
+    "scope": "Prototype/MVP. It assists researchers and does not guarantee originality, plagiarism-free status, exhaustive literature coverage, or correctness of scientific conclusions."
+  },
+  "target_users": [
+    "Research scholars",
+    "Postgraduate students",
+    "Academic researchers",
+    "Life-science researchers",
+    "Biomedical researchers",
+    "Students preparing literature reviews"
+  ],
+  "core_features": [
+    "Research topic search",
+    "Existing paper/PDF upload",
+    "Paper metadata and scientific-content extraction",
+    "Literature discovery",
+    "Open-access paper discovery",
+    "Paper deduplication",
+    "Semantic similarity search",
+    "Evidence matrix",
+    "Research-gap identification",
+    "Contradiction analysis",
+    "Research-question generation",
+    "Citation-backed literature-review generation",
+    "Citation verification",
+    "Export to PDF, DOCX, Markdown, CSV and JSON"
+  ],
+  "scientific_sources": {
+    "mvp": [
+      {
+        "name": "PubMed",
+        "purpose": "Biomedical literature discovery",
+        "api": "NCBI E-utilities",
+        "api_key": "optional",
+        "environment": ["NCBI_EMAIL", "NCBI_TOOL", "NCBI_API_KEY"]
+      },
+      {
+        "name": "PubMed Central",
+        "purpose": "Open-access biomedical full text",
+        "api": "NCBI PMC APIs/OAI"
+      },
+      {
+        "name": "Europe PMC",
+        "purpose": "Biomedical literature, abstracts and open-access content",
+        "api": "Europe PMC REST API"
+      },
+      {
+        "name": "OpenAlex",
+        "purpose": "Broad scholarly discovery, metadata and citation relationships",
+        "api": "OpenAlex API",
+        "api_key": "optional",
+        "environment": ["OPENALEX_API_KEY"]
+      },
+      {
+        "name": "Crossref",
+        "purpose": "DOI and publication metadata"
+      },
+      {
+        "name": "DOAJ",
+        "purpose": "Open-access journal/article discovery"
+      },
+      {
+        "name": "Unpaywall",
+        "purpose": "Legal open-access location lookup for known DOIs",
+        "email_required": true,
+        "environment": ["UNPAYWALL_EMAIL"]
+      },
+      {
+        "name": "bioRxiv",
+        "purpose": "Biology preprints"
+      },
+      {
+        "name": "medRxiv",
+        "purpose": "Medical and health preprints"
+      }
+    ],
+    "future": [
+      "ClinicalTrials.gov",
+      "NCBI Gene",
+      "NCBI Protein",
+      "NCBI GEO",
+      "NCBI SRA",
+      "UniProt",
+      "Reactome",
+      "PubChem",
+      "ChEMBL",
+      "Open Targets",
+      "OpenFDA",
+      "ChEBI"
+    ]
+  },
+  "main_workflows": {
+    "topic_to_literature_review": [
+      "Create project",
+      "Enter research topic",
+      "Expand topic into concepts and synonyms",
+      "Generate search queries",
+      "Search selected scientific sources",
+      "Normalize metadata",
+      "Deduplicate papers",
+      "Rank papers by relevance",
+      "Retrieve abstracts and legally accessible full text",
+      "Extract structured evidence",
+      "Cluster literature into themes",
+      "Build evidence matrix",
+      "Compare methodologies and findings",
+      "Identify potential research gaps",
+      "Detect potentially conflicting findings",
+      "Generate research questions",
+      "Generate literature review",
+      "Verify citations",
+      "Export results"
+    ],
+    "uploaded_paper": [
+      "Upload PDF",
+      "Validate document",
+      "Extract text using PyMuPDF",
+      "Detect sections",
+      "Extract bibliographic metadata",
+      "Extract research question/objective",
+      "Extract methodology",
+      "Extract population/model/dataset",
+      "Extract intervention/exposure and outcomes",
+      "Extract findings and limitations",
+      "Search related literature",
+      "Run semantic similarity",
+      "Compare papers",
+      "Identify potential gaps",
+      "Generate literature-review context"
+    ]
+  },
+  "paper_analysis": {
+    "metadata_fields": [
+      "title",
+      "authors",
+      "affiliations",
+      "journal",
+      "publication_year",
+      "doi",
+      "pmid",
+      "pmcid",
+      "abstract",
+      "keywords",
+      "publication_type"
+    ],
+    "scientific_fields": [
+      "research_question",
+      "objective",
+      "hypothesis",
+      "study_design",
+      "population",
+      "sample_size",
+      "model_organism",
+      "cell_line",
+      "intervention",
+      "exposure",
+      "control",
+      "dataset",
+      "methodology",
+      "assays",
+      "outcomes",
+      "key_findings",
+      "limitations",
+      "conclusion",
+      "future_work"
+    ],
+    "sections": [
+      "title",
+      "abstract",
+      "introduction",
+      "methods",
+      "results",
+      "discussion",
+      "conclusion",
+      "references",
+      "supplementary_information"
+    ]
+  },
+  "search_engine": {
+    "query_pipeline": [
+      "Normalize topic",
+      "Extract entities",
+      "Generate synonyms",
+      "Generate controlled-vocabulary candidates",
+      "Create multiple search queries",
+      "Search providers",
+      "Normalize metadata",
+      "Deduplicate by DOI/PMID/title",
+      "Apply filters",
+      "Rank by relevance"
+    ],
+    "filters": [
+      "publication_year",
+      "date_range",
+      "study_type",
+      "journal",
+      "author",
+      "source_database",
+      "open_access_only",
+      "full_text_available",
+      "language"
+    ],
+    "ranking_signals": [
+      "semantic_relevance",
+      "keyword_relevance",
+      "publication_recency",
+      "study_type_match",
+      "source_match",
+      "full_text_availability"
+    ]
+  },
+  "similarity_engine": {
+    "goal": "Find scientifically related and semantically similar existing papers.",
+    "methods": [
+      "Document embeddings",
+      "Section embeddings",
+      "Abstract embeddings",
+      "Research-question embeddings",
+      "Methodology embeddings",
+      "Hybrid lexical-semantic retrieval"
+    ],
+    "vector_database": "ChromaDB",
+    "future_vector_databases": [
+      "PostgreSQL + pgvector",
+      "Qdrant",
+      "Weaviate"
+    ],
+    "result_fields": [
+      "paper_id",
+      "title",
+      "authors",
+      "year",
+      "doi",
+      "source",
+      "similarity_score",
+      "similarity_type",
+      "matched_sections",
+      "shared_topics",
+      "shared_methods",
+      "shared_population_or_model",
+      "explanation"
+    ],
+    "critical_rule": "Similarity score represents semantic/content similarity and must never be presented as a plagiarism percentage."
+  },
+  "research_gap_engine": {
+    "goal": "Identify potential evidence-supported areas that appear understudied, inconsistent, methodologically limited or insufficiently replicated in the searched literature.",
+    "gap_types": [
+      "population_gap",
+      "geographic_gap",
+      "demographic_gap",
+      "methodology_gap",
+      "dataset_gap",
+      "sample_size_gap",
+      "outcome_gap",
+      "intervention_gap",
+      "comparison_gap",
+      "replication_gap",
+      "longitudinal_gap",
+      "mechanistic_gap",
+      "clinical_translation_gap",
+      "contradictory_evidence",
+      "understudied_theme"
+    ],
+    "pipeline": [
+      "Extract research questions",
+      "Extract populations/models",
+      "Extract methodologies",
+      "Extract interventions/exposures",
+      "Extract outcomes",
+      "Extract findings",
+      "Extract limitations",
+      "Cluster papers",
+      "Build evidence coverage matrix",
+      "Compare study dimensions",
+      "Detect sparse research areas",
+      "Detect potentially conflicting findings",
+      "Generate candidate gaps",
+      "Attach supporting papers",
+      "Assign confidence",
+      "Generate research questions"
+    ],
+    "output_fields": [
+      "gap",
+      "gap_type",
+      "description",
+      "evidence",
+      "supporting_papers",
+      "contradicting_papers",
+      "research_area",
+      "confidence",
+      "search_coverage",
+      "limitations"
+    ],
+    "wording_rule": "Use wording such as 'potential research gap', 'limited evidence identified' or 'understudied area in the searched literature'. Do not claim that no research exists unless the evidence can substantiate that claim."
+  },
+  "evidence_matrix": {
+    "columns": [
+      "paper",
+      "year",
+      "authors",
+      "objective",
+      "research_question",
+      "study_design",
+      "population_or_model",
+      "sample_size",
+      "intervention_or_exposure",
+      "control",
+      "methodology",
+      "dataset",
+      "key_finding",
+      "limitations",
+      "theme",
+      "doi",
+      "pmid",
+      "pmcid",
+      "source",
+      "full_text_status"
+    ]
+  },
+  "literature_review_generator": {
+    "enabled_in_mvp": true,
+    "inputs": [
+      "research_topic",
+      "selected_papers",
+      "date_range",
+      "study_types",
+      "source_databases",
+      "open_access_only",
+      "full_text_only",
+      "desired_length",
+      "citation_style",
+      "language"
+    ],
+    "structure": [
+      "Title",
+      "Abstract",
+      "Introduction",
+      "Background",
+      "Current problem",
+      "Rationale",
+      "Search Methodology",
+      "Databases searched",
+      "Search terms",
+      "Date range",
+      "Inclusion criteria",
+      "Exclusion criteria",
+      "Literature Synthesis",
+      "Automatically generated themes",
+      "Comparative Analysis",
+      "Critical Analysis",
+      "Areas of agreement",
+      "Potentially contradictory findings",
+      "Methodological limitations",
+      "Research Gaps",
+      "Future Research Directions",
+      "Conclusion",
+      "References"
+    ],
+    "generation_rules": [
+      "Generate from retrieved evidence rather than model memory",
+      "Attach citations to substantive scientific claims",
+      "Never invent papers or citations",
+      "Never invent DOI, PMID or PMCID",
+      "Never invent numerical results",
+      "Attribute findings to source papers",
+      "Flag insufficient evidence",
+      "Verify citation metadata before export"
+    ]
+  },
+  "citation_manager": {
+    "styles": ["Vancouver", "APA", "Harvard", "AMA", "IEEE"],
+    "verification": [
+      "DOI lookup",
+      "PMID lookup",
+      "PMCID lookup",
+      "Title-author-year consistency",
+      "Duplicate reference detection"
+    ]
+  },
+  "contradiction_engine": {
+    "enabled": true,
+    "compare": [
+      "research_question",
+      "population",
+      "methodology",
+      "intervention",
+      "outcome",
+      "direction_of_effect",
+      "reported_findings"
+    ],
+    "rule": "Different conclusions should not automatically be classified as contradictions without comparing population, methods, endpoints and context."
+  },
+  "research_question_generator": {
+    "frameworks": ["PICO", "PECO", "PICOT", "SPIDER", "Custom"],
+    "inputs": [
+      "research_gap",
+      "evidence_matrix",
+      "contradictions",
+      "understudied_population",
+      "methodological_limitations"
+    ],
+    "outputs": [
+      "research_question",
+      "rationale",
+      "gap_addressed",
+      "supporting_papers",
+      "possible_methodology",
+      "expected_contribution",
+      "limitations"
+    ]
+  },
+  "ai_architecture": {
+    "llm": "OpenAI GPT API",
+    "orchestration": "LangGraph",
+    "agents": [
+      "Search Agent",
+      "Paper Analysis Agent",
+      "Evidence Agent",
+      "Similarity Agent",
+      "Research Gap Agent",
+      "Literature Review Agent",
+      "Citation Verification Agent"
+    ],
+    "embedding_options": [
+      "OpenAI embeddings",
+      "sentence-transformers"
+    ],
+    "guardrails": [
+      "Evidence-required generation",
+      "Citation verification",
+      "No fabricated references",
+      "No unsupported scientific claims",
+      "Confidence scoring",
+      "Human review before academic submission"
+    ]
+  },
+  "backend": {
+    "framework": "FastAPI",
+    "language": "Python 3.11+",
+    "prototype_database": "SQLite",
+    "future_database": "PostgreSQL + pgvector",
+    "vector_store": "ChromaDB",
+    "pdf_parser": "PyMuPDF",
+    "suggested_endpoints": [
+      "POST /api/projects",
+      "GET /api/projects",
+      "POST /api/projects/{project_id}/search",
+      "POST /api/papers/upload",
+      "GET /api/papers/{paper_id}",
+      "POST /api/papers/{paper_id}/analyze",
+      "POST /api/papers/{paper_id}/similarity",
+      "POST /api/projects/{project_id}/evidence-matrix",
+      "POST /api/projects/{project_id}/research-gaps",
+      "POST /api/projects/{project_id}/research-questions",
+      "POST /api/projects/{project_id}/literature-review",
+      "POST /api/citations/verify",
+      "GET /api/projects/{project_id}/export"
+    ]
+  },
+  "frontend": {
+    "framework": "React + TypeScript",
+    "build_tool": "Vite",
+    "styling": "Tailwind CSS",
+    "screens": [
+      "Dashboard",
+      "New Research Project",
+      "Paper Upload",
+      "Paper Profile",
+      "Literature Search",
+      "Similarity Analysis",
+      "Evidence Matrix",
+      "Research Gap Dashboard",
+      "Research Questions",
+      "Literature Review",
+      "Export"
+    ],
+    "dashboard_widgets": [
+      "Project count",
+      "Uploaded paper count",
+      "Search result count",
+      "Potential gap count",
+      "Research question count",
+      "Literature review status"
+    ]
+  },
+  "database_schema": {
+    "projects": [
+      "id",
+      "name",
+      "research_topic",
+      "description",
+      "created_at",
+      "updated_at"
+    ],
+    "papers": [
+      "id",
+      "project_id",
+      "title",
+      "doi",
+      "pmid",
+      "pmcid",
+      "authors",
+      "affiliations",
+      "journal",
+      "year",
+      "abstract",
+      "keywords",
+      "publication_type",
+      "study_type",
+      "population",
+      "methodology",
+      "dataset",
+      "full_text_path",
+      "source",
+      "oa_status",
+      "created_at",
+      "updated_at"
+    ],
+    "paper_sections": [
+      "id",
+      "paper_id",
+      "section_type",
+      "content",
+      "page_number",
+      "embedding_id"
+    ],
+    "paper_similarity": [
+      "id",
+      "source_paper_id",
+      "target_paper_id",
+      "similarity_score",
+      "similarity_type",
+      "matched_sections",
+      "shared_topics",
+      "shared_methods",
+      "created_at"
+    ],
+    "evidence": [
+      "id",
+      "paper_id",
+      "claim",
+      "evidence_text",
+      "section",
+      "source",
+      "citation_id",
+      "confidence"
+    ],
+    "research_gaps": [
+      "id",
+      "project_id",
+      "gap",
+      "gap_type",
+      "description",
+      "evidence",
+      "supporting_papers",
+      "contradicting_papers",
+      "confidence",
+      "research_area",
+      "search_coverage",
+      "limitations"
+    ],
+    "research_questions": [
+      "id",
+      "gap_id",
+      "question",
+      "framework",
+      "supporting_evidence",
+      "status"
+    ],
+    "literature_reviews": [
+      "id",
+      "project_id",
+      "title",
+      "topic",
+      "methodology",
+      "content",
+      "citation_style",
+      "source_count",
+      "verification_status",
+      "created_at"
+    ]
+  },
+  "document_processing": {
+    "library": "PyMuPDF",
+    "pipeline": [
+      "Validate PDF",
+      "Extract text",
+      "Detect pages",
+      "Detect headings",
+      "Segment sections",
+      "Extract references",
+      "Normalize text",
+      "Create section-aware chunks",
+      "Create embeddings",
+      "Store metadata"
+    ],
+    "chunk_metadata": ["paper_id", "section", "page", "chunk_id"]
+  },
+  "project_structure": {
+    "root": "LifeSciResearch/",
+    "directories": [
+      "backend/",
+      "backend/api/",
+      "backend/connectors/",
+      "backend/models/",
+      "backend/services/",
+      "backend/rag/",
+      "backend/security/",
+      "backend/utils/",
+      "frontend/",
+      "data/papers/",
+      "data/metadata/",
+      "data/fulltext/",
+      "data/embeddings/",
+      "exports/",
+      "tests/",
+      "scripts/"
+    ],
+    "important_files": [
+      "backend/main.py",
+      "backend/config.py",
+      "backend/connectors/pubmed.py",
+      "backend/connectors/pmc.py",
+      "backend/connectors/europe_pmc.py",
+      "backend/connectors/openalex.py",
+      "backend/connectors/crossref.py",
+      "backend/connectors/doaj.py",
+      "backend/connectors/unpaywall.py",
+      "backend/services/paper_analyzer.py",
+      "backend/services/similarity_engine.py",
+      "backend/services/evidence_engine.py",
+      "backend/services/gap_engine.py",
+      "backend/services/literature_review.py",
+      "backend/services/citation_verifier.py",
+      "backend/rag/vector_store.py",
+      "backend/models/database.py",
+      "requirements.txt",
+      ".env",
+      ".gitignore",
+      "README.md"
+    ]
+  },
+  "environment": {
+    "NCBI_EMAIL": "",
+    "NCBI_TOOL": "LifeSciResearchAssistant",
+    "NCBI_API_KEY": "",
+    "OPENALEX_API_KEY": "",
+    "UNPAYWALL_EMAIL": "",
+    "OPENAI_API_KEY": "",
+    "APP_NAME": "LifeSciResearchAssistant",
+    "ENVIRONMENT": "development",
+    "DATABASE_URL": "sqlite:///./lifesci.db",
+    "CHROMA_PERSIST_DIRECTORY": "./data/embeddings",
+    "MAX_UPLOAD_MB": 25
+  },
+  "requirements": {
+    "initial": [
+      "fastapi",
+      "uvicorn[standard]",
+      "httpx",
+      "pydantic",
+      "pydantic-settings",
+      "python-dotenv",
+      "tenacity",
+      "beautifulsoup4",
+      "lxml",
+      "pandas",
+      "sqlalchemy",
+      "pymupdf"
+    ],
+    "ai_rag": [
+      "openai",
+      "chromadb",
+      "sentence-transformers",
+      "langgraph"
+    ],
+    "export": [
+      "python-docx",
+      "reportlab"
+    ],
+    "future": [
+      "psycopg",
+      "pgvector",
+      "networkx"
+    ]
+  },
+  "security_privacy": {
+    "requirements": [
+      "Protect uploaded papers",
+      "Authenticate private project endpoints",
+      "Restrict file access by project/user",
+      "Validate file type and size",
+      "Prevent path traversal",
+      "Keep API keys in environment variables",
+      "Never commit secrets",
+      "Minimize unnecessary personal data sent to external AI APIs",
+      "Provide project/file deletion",
+      "Audit important AI processing operations"
+    ]
+  },
+  "exports": [
+    "literature_review.pdf",
+    "literature_review.docx",
+    "literature_review.md",
+    "references.json",
+    "evidence_matrix.csv",
+    "research_gaps.json",
+    "paper_analysis.json"
+  ],
+  "example": {
+    "research_topic": "Biodegradable polymeric nanoparticles for cancer therapy",
+    "flow": [
+      "Search PubMed, PMC, Europe PMC and OpenAlex",
+      "Collect relevant papers",
+      "Deduplicate",
+      "Upload an existing paper",
+      "Analyze paper",
+      "Find similar papers",
+      "Build evidence matrix",
+      "Cluster themes",
+      "Compare findings",
+      "Identify potential research gaps",
+      "Generate research questions",
+      "Generate citation-backed literature review",
+      "Verify references",
+      "Export results"
+    ]
+  },
+  "future_extensions": [
+    "GraphRAG",
+    "Citation graph",
+    "Knowledge graph",
+    "Systematic-review workflow",
+    "PRISMA-style screening",
+    "Study-quality extraction",
+    "Meta-analysis preparation",
+    "Research proposal generation",
+    "Gene/protein entity linking",
+    "Drug-target relationships",
+    "Disease ontology mapping",
+    "Pathway analysis",
+    "Clinical-trial comparison"
+  ],
+  "non_goals": [
+    "Do not replace peer review",
+    "Do not guarantee research originality",
+    "Do not certify plagiarism status",
+    "Do not provide unsupported medical advice",
+    "Do not claim exhaustive global literature coverage",
+    "Do not bypass publisher access controls",
+    "Do not reproduce copyrighted full text beyond permitted use"
+  ],
+  "definition_of_done": [
+    "User can create a research project",
+    "User can search multiple free/open scientific sources",
+    "User can upload and analyze an existing paper",
+    "System extracts structured scientific information",
+    "System finds semantically similar papers",
+    "System generates an evidence matrix",
+    "System identifies potential research gaps with supporting evidence",
+    "System identifies potentially conflicting findings",
+    "System generates research questions",
+    "System generates a structured literature review",
+    "Important generated claims are traceable to source papers",
+    "Citation metadata is verified",
+    "Results can be exported",
+    "Uploaded files and credentials are protected"
+  ]
+}
+
+{
+  "ai_usage_meter": {
+    "enabled": true,
+    "purpose": "Measure and control AI API token consumption and estimated cost for every research project, paper analysis, similarity operation, research-gap analysis and literature-review generation.",
+
+    "track_per_request": [
+      "request_id",
+      "project_id",
+      "user_id",
+      "timestamp",
+      "provider",
+      "model",
+      "operation",
+      "input_tokens",
+      "cached_input_tokens",
+      "output_tokens",
+      "reasoning_tokens",
+      "total_tokens",
+      "estimated_cost_usd",
+      "latency_ms",
+      "status"
+    ],
+
+    "operations": [
+      "paper_metadata_extraction",
+      "paper_analysis",
+      "query_expansion",
+      "literature_search_synthesis",
+      "similarity_explanation",
+      "evidence_extraction",
+      "research_gap_analysis",
+      "contradiction_analysis",
+      "research_question_generation",
+      "literature_review_generation",
+      "citation_verification"
+    ],
+
+    "dashboard": {
+      "metrics": [
+        "current_request_tokens",
+        "today_tokens",
+        "this_week_tokens",
+        "this_month_tokens",
+        "total_tokens",
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "estimated_cost_usd"
+      ],
+      "charts": [
+        "tokens_by_day",
+        "cost_by_day",
+        "tokens_by_operation",
+        "cost_by_model",
+        "input_vs_output_tokens",
+        "cached_token_percentage"
+      ],
+      "filters": [
+        "date_range",
+        "project",
+        "model",
+        "operation",
+        "provider"
+      ]
+    },
+
+    "budget_controls": {
+      "monthly_budget_usd": 20,
+      "project_budget_usd": 5,
+      "daily_token_limit": 100000,
+      "per_request_token_limit": 20000,
+      "warning_threshold_percent": 80,
+      "hard_stop_threshold_percent": 100
+    },
+
+    "alerts": [
+      "80_percent_project_budget",
+      "80_percent_monthly_budget",
+      "100_percent_project_budget",
+      "100_percent_monthly_budget",
+      "unusually_high_token_request",
+      "repeated_failed_requests"
+    ],
+
+    "cost_calculation": {
+      "formula": "input_cost + cached_input_cost + output_cost + applicable_reasoning_or_other_usage",
+      "note": "Use the selected model's current pricing rather than hard-coding a universal token price."
+    },
+
+    "optimization": {
+      "enabled": true,
+      "strategies": [
+        "section-aware chunking",
+        "retrieve only relevant chunks",
+        "avoid sending entire papers repeatedly",
+        "summarize intermediate evidence",
+        "reuse structured paper metadata",
+        "use embeddings for retrieval before LLM synthesis",
+        "use prompt caching for repeated stable prefixes",
+        "use smaller models for simple extraction tasks",
+        "use stronger models only for complex synthesis",
+        "limit literature-review context to selected evidence"
+      ]
+    },
+
+    "prompt_caching": {
+      "enabled": true,
+      "track": [
+        "cached_input_tokens",
+        "cache_hit_rate",
+        "cache_write_tokens",
+        "cache_savings_estimate"
+      ],
+      "strategy": "Keep stable system instructions, schemas and reusable context at the beginning of requests and place changing research-specific content later."
+    },
+
+    "api_response_usage": {
+      "responses_api": [
+        "input_tokens",
+        "output_tokens",
+        "total_tokens",
+        "input_tokens_details.cached_tokens"
+      ],
+      "chat_completions": [
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens"
+      ]
+    },
+
+    "database": {
+      "table": "ai_usage_logs",
+      "fields": [
+        "id",
+        "project_id",
+        "operation",
+        "provider",
+        "model",
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "total_tokens",
+        "estimated_cost_usd",
+        "request_duration_ms",
+        "created_at"
+      ]
+    },
+
+    "api_endpoints": [
+      "GET /api/usage",
+      "GET /api/usage/project/{project_id}",
+      "GET /api/usage/daily",
+      "GET /api/usage/monthly",
+      "GET /api/usage/by-operation",
+      "GET /api/usage/by-model",
+      "GET /api/usage/budget",
+      "PUT /api/usage/budget"
+    ],
+
+    "ui": {
+      "location": "Dashboard > AI Usage",
+      "display": [
+        "Tokens Used",
+        "Estimated Cost",
+        "Remaining Budget",
+        "Input Tokens",
+        "Cached Tokens",
+        "Output Tokens",
+        "Top Token-Consuming Operation"
+      ],
+      "budget_indicator": true,
+      "export": [
+        "CSV",
+        "JSON"
+      ]
+    },
+
+    "important_rules": [
+      "Never estimate usage from word count when actual API usage is available.",
+      "Store actual usage returned by the API.",
+      "Keep token accounting separate from scientific evidence.",
+      "Do not expose API keys in the frontend.",
+      "Cost estimates must be labeled as estimates.",
+      "Use current provider pricing when calculating cost.",
+      "Track retries because retries can consume additional tokens.",
+      "Track sub-agent calls separately when using agent orchestration."
+    ]
+  }
+}
